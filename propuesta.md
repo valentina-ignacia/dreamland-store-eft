@@ -36,6 +36,19 @@ DreamLand Store
   Sin stock
   Descontinuado
 
-- Variantes:
-  Límite por proveedor: Cada proveedor podrá tener asociados como máximo 10 productos registrados, independientemente de su estado.
-  Capacidad por tipo: La tienda podrá mantener como máximo 100 videojuegos y 30 consolas en su catálogo activo. Los productos en estado Descontinuado no se contabilizarán dentro de estos límites, mientras que los productos Sin stock sí se contabilizarán, ya que todavía pueden volver a comercializarse.
+- Variantes asignadas por el docente:
+
+  - Capacidad por tipo
+  Cada tipo admite una cantidad máxima de productos, sin contar aquellos que se encuentren en el último estado   (Descontinuado).
+  Videojuegos: máximo 100 productos.
+  Consolas: máximo 30 productos.
+  Si se supera la capacidad establecida, el sistema rechazará el registro e informará el motivo.
+
+  - Estado visible en la tabla
+    Cada fila de la tabla principal tendrá un estilo visual diferente según el estado del producto:
+    Disponible
+    Sin stock
+    Descontinuado
+
+  
+
