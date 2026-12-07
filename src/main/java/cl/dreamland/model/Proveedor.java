@@ -1,6 +1,7 @@
 package cl.dreamland.model;
 
 public class Proveedor {
+
     // Atributos
     private int idProveedor;
     private String nombreEmpresa;
@@ -13,6 +14,7 @@ public class Proveedor {
         setTelefono(telefono);
         setCorreoElectronico(correoElectronico);
     }
+
     // Setters
     public void setNombreEmpresa(String nombreEmpresa) {
         if (nombreEmpresa == null || nombreEmpresa.isBlank()) {
@@ -21,21 +23,40 @@ public class Proveedor {
 
         this.nombreEmpresa = nombreEmpresa;
     }
+
     public void setTelefono(String telefono) {
-        if (telefono == null || !telefono.matches("\\+56[2-9]\\d{8}")) {
-            throw new IllegalArgumentException("El teléfono debe tener un formato chileno válido (+56 y 9 dígitos)");
+        if (telefono == null || !telefono.matches("[29][0-9]{8}")) { // Asegura que empiece con 2 o 9, que continúe con 8 dígitos más
+            throw new IllegalArgumentException("El teléfono debe contener 9 dígitos con su prefijo");
         }
 
         this.telefono = telefono;
     }
+
     public void setCorreoElectronico(String correoElectronico){
-        if (correoElectronico == null || correoElectronico.isBlank()
+        if (correoElectronico == null || correoElectronico.isBlank() // Asegura que no esté vacío, que contenga "@", "." y que no contenga espacios
             || !correoElectronico.contains("@")
             || !correoElectronico.contains(".")
             || correoElectronico.contains(" ")){
-            throw new IllegalArgumentException("El coreo electronico no tiene un formato valido");
+            throw new IllegalArgumentException("El correo electrónico no tiene un formato válido");
         }
+
         this.correoElectronico = correoElectronico;
     }
 
+    //Getters
+    public int getIdProveedor() {
+        return idProveedor;
+    }
+
+    public String getNombreEmpresa() {
+        return nombreEmpresa;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public String getCorreoElectronico() {
+        return correoElectronico;
+    }
 }

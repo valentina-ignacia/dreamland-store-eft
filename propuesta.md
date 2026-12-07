@@ -45,7 +45,7 @@ DreamLand Store
   Si se supera la capacidad establecida, el sistema rechazará el registro e informará el motivo.
 
   - Estado visible en la tabla
-    Cada fila de la tabla principal tendrá un estilo visual diferente según el estado del producto:
+  Cada fila de la tabla principal tendrá un estilo visual diferente según el estado del producto:
     Disponible
     Sin stock
     Descontinuado
