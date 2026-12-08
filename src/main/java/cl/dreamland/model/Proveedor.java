@@ -16,6 +16,14 @@ public class Proveedor {
     }
 
     // Setters
+    public void setIdProveedor(int idProveedor) {
+        if (idProveedor <= 0) {
+            throw new IllegalArgumentException("El ID del proveedor debe ser mayor a cero");
+        }
+
+        this.idProveedor = idProveedor;
+    }
+
     public void setNombreEmpresa(String nombreEmpresa) {
         if (nombreEmpresa == null || nombreEmpresa.isBlank()) {
             throw new IllegalArgumentException("El nombre de la empresa es obligatorio");

@@ -12,24 +12,20 @@ public abstract class Producto { // No queremos crear productos genéricos
     private Estado estado;
     //protegemos los atributos mediante private aplicando encapsulamiento
 
-    // Constructor
-    public Producto (String codigo, String nombre, String marca, double costoCompra, int stock, Proveedor proveedor) {
+    //Constructor
+    public Producto(String codigo, String nombre, String marca,
+                    double costoCompra, int stock, Proveedor proveedor) {
 
-        // Validador de codigo directamente en el constructor, ya que no se puede modificar a futuro
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El codigo del producto es obligatorio");
         }
+
         this.codigo = codigo;
 
-        // Otros setters
         setNombre(nombre);
         setMarca(marca);
         setCostoCompra(costoCompra);
 
-        // El producto debe registrarse con al menos una unidad de stock para que siempre se inicialice con el primer estado "DISPONIBLE"
-        if (stock <= 0) {
-            throw new IllegalArgumentException("El stock inicial debe ser mayor a 0");
-        }
         this.estado = Estado.DISPONIBLE;
 
         setStock(stock);

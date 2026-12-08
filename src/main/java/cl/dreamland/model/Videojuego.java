@@ -50,7 +50,7 @@ public class Videojuego extends Producto implements Garantizable{
 
     //Método para validar el formato del código
     private void validarCodigo(String codigo) {
-        if (!codigo.startsWith("VID-") || codigo.length() != 8) { //Verifica que el codigo empiece con "VID-" y que tenga 8 carácteres
+        if (!codigo.matches("VID-[0-9]{4}")) { // .matches() comprueba que un texto cumpla con un determinado formato
             throw new IllegalArgumentException("El código del videojuego debe tener formato VID-0000");
         }
     }
