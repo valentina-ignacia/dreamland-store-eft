@@ -3,8 +3,8 @@ package cl.dreamland.model;
 public class Consola extends Producto implements Garantizable {
 
     // Atributos propios de la consola
-    private TipoConsola tipoConsola;
-    private int almacenamiento;
+    private TipoConsola tipoConsola; // listado de enum (portátil, híbrida o de sobremesa)
+    private int almacenamiento; //en GB
 
     // Constructor
     public Consola(String codigo, String nombre, String marca, double costoCompra,
@@ -52,7 +52,7 @@ public class Consola extends Producto implements Garantizable {
     // Método para validar el formato del código
     private void validarCodigo(String codigo) {
 
-        if (!codigo.startsWith("CON-") || codigo.length() != 8) {
+        if (!codigo.matches("CON-[0-9]{4}")) { // .matches() comprueba que un texto cumpla con un determinado formato
             throw new IllegalArgumentException("El código de la consola debe tener formato CON-0000");
         }
     }
