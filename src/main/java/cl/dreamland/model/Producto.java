@@ -3,6 +3,7 @@ package cl.dreamland.model;
 public abstract class Producto { // No queremos crear productos genéricos
 
     // Atributos datos comúnes
+    private int idProducto;
     private final String codigo;
     private String nombre;
     private String marca;
@@ -33,6 +34,8 @@ public abstract class Producto { // No queremos crear productos genéricos
     }
 
     //Getters
+    public int getIdProducto() {return idProducto;}
+
     public String getCodigo() {
         return codigo;
     }
@@ -63,8 +66,15 @@ public abstract class Producto { // No queremos crear productos genéricos
 
     //Setters
 
-    // El identificador no debe modificarse, por lo que no le creamos un setter
+    public void setIdProducto(int idProducto) {
+        if (idProducto <= 0) {
+            throw new IllegalArgumentException("El ID del producto debe ser mayor a cero");
+        }
 
+        this.idProducto = idProducto;
+    }
+
+    // El codigo no debe modificarse, por lo que no le creamos un setter
 
     public void setNombre(String nombre) {
 
