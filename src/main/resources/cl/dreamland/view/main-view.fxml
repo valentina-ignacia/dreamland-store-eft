@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.dreamland.controller.MainController">
+    <children>
+        <VBox prefHeight="650.0" prefWidth="1100.0" spacing="10.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" prefHeight="95.0" prefWidth="200.0" spacing="15.0" style="-fx-background-color: #A58BEF; -fx-background-radius: 8;">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                    <children>
+                        <ImageView fitHeight="75.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../images/logo-dreamland.png" />
+                            </image>
+                        </ImageView>
+                        <VBox prefHeight="200.0" prefWidth="600.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label prefHeight="40.0" text="DreamLand Store" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="28.0" />
+                                    </font>
+                           <padding>
+                              <Insets top="5.0" />
+                           </padding>
+                                </Label>
+                                <Label layoutX="10.0" layoutY="10.0" text="Sistema de gestión de inventario" textFill="WHITE">
+                                    <font>
+                                        <Font size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="40.0" prefWidth="200.0" spacing="12.0">
+               <children>
+                  <Label text="Buscar:" textFill="#75639e">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font></Label>
+                  <TextField fx:id="buscarField" prefHeight="32.0" prefWidth="300.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #C9B6FF; -fx-background-radius: 5; -fx-background-radius: 5;" text="Código o proveedor">
+                     <font>
+                        <Font size="13.0" />
+                     </font></TextField>
+                  <Label layoutX="15.0" layoutY="24.0" text="Tipo de producto:" textFill="#75639e">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font></Label>
+                  <ChoiceBox fx:id="tipoFiltroChoice" prefHeight="32.0" prefWidth="160.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #C9B6FF; -fx-border-radius: 5; -fx-background-radius: 5;" />
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin></HBox>
+                <TableView fx:id="productosTable" maxHeight="1.7976931348623157E308" prefHeight="350.0" prefWidth="200.0" style="-fx-background-color: WHITE; -fx-border-color: #C9B6FF; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 13px;" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="codigoCol" prefWidth="100.0" text="Código" />
+                        <TableColumn fx:id="nombreCol" prefWidth="200.0" text="Nombre" />
+                  <TableColumn fx:id="marcaCol" prefWidth="110.0" text="Marca" />
+                  <TableColumn fx:id="tipoCol" prefWidth="110.0" text="Tipo" />
+                  <TableColumn fx:id="proveedorCol" prefWidth="170.0" text="Proveedor" />
+                  <TableColumn fx:id="stockCol" prefWidth="70.0" text="Stock" />
+                  <TableColumn fx:id="estadoCol" prefWidth="130.0" text="Estado" />
+                  <TableColumn fx:id="precioVentaCol" prefWidth="160.0" text="Precio de venta" />
+                    </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="125.0" prefHeight="40.0" prefWidth="200.0" spacing="12.0">
+               <children>
+                  <Button fx:id="registrarButton" mnemonicParsing="false" onAction="#onRegistrar" prefHeight="35.0" prefWidth="160.0" style="-fx-background-color: #A58BEF; -fx-text-fill: WHITE; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Registrar producto">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Button> <!-- Abre la ventana secundaria con el formulario listo para llenar-->
+                  <Button fx:id="editarButton" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #AEE8FF; -fx-text-fill: #3C6580; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Editar">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Button> <!-- Abre la ventana secundaria con los datos del producto seleccionado para editarlos-->
+                  <Button fx:id="descontinuarButton" layoutX="1028.0" layoutY="12.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="130.0" style="-fx-background-color: #FFF3A3; -fx-text-fill: #8A7535; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Descontinuar">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Button> <!-- Cambia el estado de un producto a DESCONTINUADO-->
+                  <Button fx:id="eliminarButton" layoutX="1028.0" layoutY="12.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #FFD1DC; -fx-text-fill: #A34C67; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Eliminar">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Button> <!-- Elimina el producto-->
+               </children></HBox>
+                <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="125.0" prefHeight="45.0" prefWidth="200.0" spacing="25.0" style="-fx-background-color: #EEE7FF; -fx-background-radius: 6;">
+               <children>
+                  <Label text="Total de productos:" textFill="#75639e">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="totalProductosLabel" text="0" textFill="#75639e">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="38.0" layoutY="10.0" text="Valor total:" textFill="#75639e">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="valorTotalLabel" layoutX="38.0" layoutY="10.0" text="\$0" textFill="#75639e">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding></HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

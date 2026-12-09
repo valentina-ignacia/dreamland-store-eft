@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" style="-fx-background-color: #FFF7FB;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.dreamland.controller.FormularioController">
+   <children>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="200.0" spacing="12.0" style="-fx-background-color: #A58BEF; -fx-background-radius: 8;">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+               <children>
+                  <Label fx:id="tituloFormularioLabel" text="Registrar producto" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="22.0" />
+                     </font>
+                  </Label>
+               </children></HBox>
+            <VBox prefHeight="155.0" prefWidth="130.0" spacing="8.0" style="-fx-background-color: WHITE; -fx-border-color: #C9B6FF; -fx-border-radius: 6; -fx-background-radius: 6;">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+               <children>
+                  <Label text="Datos generales" textFill="#75639e">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font></Label>
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label prefWidth="130.0" text="Tipo de producto:" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font></Label>
+                        <ChoiceBox fx:id="tipoChoice" prefHeight="28.0" prefWidth="200.0" onAction="#onSeleccionarTipo" />
+                        <Label prefWidth="65.0" text="Código:" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font></Label>
+                        <TextField fx:id="codigoField" prefHeight="28.0" prefWidth="200.0" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" layoutX="21.0" layoutY="46.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label prefWidth="130.0" text="Nombre:" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font></Label>
+                        <TextField fx:id="nombreField" prefHeight="28.0" prefWidth="200.0" />
+                        <Label prefWidth="65.0" text="Marca:" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font></Label>
+                        <TextField fx:id="marcaField" prefHeight="28.0" prefWidth="200.0" />
+                     </children></HBox>
+                  <HBox alignment="CENTER_LEFT" layoutX="21.0" layoutY="104.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label prefWidth="130.0" text="Costo de compra:" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font></Label>
+                        <TextField fx:id="costoCompraField" prefHeight="28.0" prefWidth="200.0" />
+                        <Label layoutX="10.0" layoutY="10.0" prefWidth="65.0" text="Stock:" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font></Label>
+                        <TextField fx:id="stockField" layoutX="104.0" layoutY="10.0" prefHeight="28.0" prefWidth="200.0" />
+                     </children></HBox>
+               </children>
+            </VBox>
+            <HBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="110.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <VBox fx:id="videojuegoVBox" alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="330.0" spacing="10.0" style="-fx-background-color: WHITE; -fx-border-color: #C9B6FF; -fx-border-radius: 6; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <Label text="Datos de Videojuego" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font></Label>
+                        <HBox alignment="CENTER_LEFT" prefHeight="10.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <Label prefWidth="105.0" text="Plataforma" textFill="#75639e">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="plataformaField" prefHeight="28.0" prefWidth="190.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" layoutX="21.0" layoutY="43.0" prefHeight="10.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <Label prefWidth="105.0" text="Género" textFill="#75639e">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="generoField" prefHeight="28.0" prefWidth="190.0" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox fx:id="consolaVBox" alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="330.0" spacing="10.0" style="-fx-background-color: WHITE; -fx-border-color: #C9B6FF; -fx-border-radius: 6; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <Label text="Datos de Consola" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <Label prefWidth="150.0" text="Tipo de consola:" textFill="#75639e">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <ChoiceBox fx:id="tipoConsolaChoice" prefHeight="28.0" prefWidth="145.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <Label prefWidth="150.0" text="Almacenamiento (GB):" textFill="#75639e">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="almacenamientoField" prefHeight="28.0" prefWidth="145.0" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children></HBox>
+            <VBox layoutX="10.0" layoutY="120.0" prefHeight="160.0" prefWidth="100.0" spacing="5.0" style="-fx-background-color: white; -fx-border-color: #C9B6FF; -fx-border-radius: 6; -fx-background-radius: 6;">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+               <children>
+                  <Label text="Proveedor" textFill="#75639e">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER_LEFT" prefHeight="25.0" prefWidth="200.0" spacing="20.0">
+                     <children>
+                        <RadioButton fx:id="proveedorExistenteRadio" mnemonicParsing="false" onAction="#onSeleccionarProveedor" selected="true" text="Proveedor existente" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </RadioButton>
+                        <RadioButton fx:id="nuevoProveedorRadio" mnemonicParsing="false" onAction="#onSeleccionarProveedor" text="Nuevo proveedor" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </RadioButton>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label prefWidth="180.0" text="Seleccionar proveedor:" textFill="#75639e">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <ChoiceBox fx:id="proveedorChoice" prefHeight="28.0" prefWidth="440.0" />
+                     </children>
+                  </HBox>
+                  <VBox fx:id="nuevoProveedorVBox" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <Label prefWidth="80.0" text="Empresa:" textFill="#75639e">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="empresaField" prefHeight="28.0" prefWidth="230.0" />
+                              <Label prefWidth="80.0" text="Teléfono" textFill="#75639e">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="telefonoField" prefHeight="28.0" prefWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <Label prefWidth="80.0" text="Correo:" textFill="#75639e">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="correoField" prefHeight="28.0" prefWidth="440.0" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children></VBox>
+            <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="330.0" prefHeight="45.0" prefWidth="200.0" spacing="12.0">
+               <children>
+                  <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #E6DEFA; -fx-text-fill: #75639E; -fx-background-radius: 50;" text="Cancelar">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="150.0" style="-fx-background-color: #A58BEF; -fx-text-fill: white; -fx-background-radius: 50;" text="Guardar producto">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Button>
+               </children></HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
