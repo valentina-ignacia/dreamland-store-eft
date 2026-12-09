@@ -4,7 +4,7 @@ module cl.dreamland {
     requires javafx.fxml; // cargar archivos FXML y vincularlos con controladores
     requires java.sql; // trabajar con bases de datos mediante JDBC
 
-    // opens cl.dreamland.controller to javafx.fxml;
+    opens cl.dreamland.controller to javafx.fxml;
 
     exports cl.dreamland;
 

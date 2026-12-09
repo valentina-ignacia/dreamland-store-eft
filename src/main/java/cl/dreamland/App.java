@@ -1,25 +1,28 @@
 package cl.dreamland;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.AnchorPane; // contenedor
 import javafx.stage.Stage; // ventana de la aplicación
+
+import java.net.URL;
 
 public class App extends Application {
 
+    private static final String VISTA_PRINCIPAL = "/cl/dreamland/view/main-view.fxml";
+
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage) throws Exception {
+        URL vista = App.class.getResource(VISTA_PRINCIPAL); // Localiza el archivo FXML
 
-        AnchorPane root = new AnchorPane(); // contenedor inicial
-
-        Scene scene = new Scene(root, 800, 600); // crear escena
-
-        stage.setTitle("DreamLand Store"); // título ventana
-        stage.setScene(scene);
-        stage.show(); // hace visible la ventana
+        if (vista == null) {
+            throw new IllegalStateException("No se encontró la vista principal: " + VISTA_PRINCIPAL);
+        }
+        Parent root = FXMLLoader.load(vista); // Carga la interfaz gráfica
+        stage.setTitle("DreamLand Store"); // Título de la ventana
+        stage.setScene(new Scene(root)); // Asigna la interfaz a la ventana
+        stage.show(); // Despliega la ventana
     }
 
-    // Stage: Ventana completa
-    // Scene: Contenido de la ventana
-    // AnchorPane: Contenedor de compos gráficos
 }
