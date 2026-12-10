@@ -11,7 +11,7 @@ public class FormularioController {
     // ATRIBUTOS //
 
     // Header
-    @FXML private Label titutoFormularioLabel;
+    @FXML private Label tituloFormularioLabel;
 
     //Datos generales
     @FXML private ChoiceBox<String> tipoChoice;
