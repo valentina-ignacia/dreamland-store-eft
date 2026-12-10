@@ -35,7 +35,7 @@
                            <font>
                               <Font name="System Bold" size="13.0" />
                            </font></Label>
-                        <ChoiceBox fx:id="tipoChoice" prefHeight="28.0" prefWidth="200.0" onAction="#onSeleccionarTipo" />
+                        <ChoiceBox fx:id="tipoChoice" onAction="#onSeleccionarTipo" prefHeight="28.0" prefWidth="200.0" />
                         <Label prefWidth="65.0" text="Código:" textFill="#75639e">
                            <font>
                               <Font name="System Bold" size="13.0" />
@@ -218,5 +218,6 @@
             </HBox>
          </children>
       </VBox>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" stylesheets="@../css/dreamland.css" />
    </children>
 </AnchorPane>

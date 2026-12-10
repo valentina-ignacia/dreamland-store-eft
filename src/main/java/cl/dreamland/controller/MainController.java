@@ -72,7 +72,7 @@ public class MainController {
 
         // Configura las columnas de la tabla.
         configurarTableView();
-
+        configurarEstilosFilas();
         // Actualiza la tabla cuando cambia el texto del buscador.
         buscarField.textProperty().addListener(
                 (observable, anterior, nuevo) ->
@@ -170,6 +170,42 @@ public class MainController {
         stockCol.setCellValueFactory(c -> new ReadOnlyObjectWrapper(c.getValue().getStock()));
         estadoCol.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getEstado().toString())); // convierte el enum de estado en un String
         precioVentaCol.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().calcularPrecioVenta()));
+    }
+    // CONFIGURAR COLORES SEGÚN ESTADO
+    private void configurarEstilosFilas(){
+
+        productosTable.setRowFactory(tabla -> new TableRow<Producto>(){
+
+            @Override
+            protected void updateItem(Producto producto, boolean empty){
+
+                super.updateItem(producto,empty);
+
+                // Elimina los estilos anteriores.
+                getStyleClass().removeAll(
+                        "disponible",
+                        "sin-stock",
+                        "descontinuado"
+                );
+
+                // Aplica un color si la fila contiene un producto.
+                if(!empty && producto != null){
+
+                    if(producto.getEstado() == Estado.DISPONIBLE){
+
+                        getStyleClass().add("disponible");
+
+                    }else if(producto.getEstado() == Estado.SIN_STOCK){
+
+                        getStyleClass().add("sin-stock");
+
+                    }else{
+
+                        getStyleClass().add("descontinuado");
+                    }
+                }
+            }
+        });
     }
 
     // Configuración para que se abra la vista del formulario al presionar Registrar
