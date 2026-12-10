@@ -67,4 +67,10 @@ public class Proveedor {
     public String getCorreoElectronico() {
         return correoElectronico;
     }
+
+    // Devuelve el nombre que se mostrará en el ChoiceBox.
+    @Override
+    public String toString(){
+        return nombreEmpresa;
+    }
 }
