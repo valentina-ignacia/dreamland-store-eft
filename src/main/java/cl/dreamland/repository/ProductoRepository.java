@@ -9,6 +9,8 @@ import cl.dreamland.model.Producto;
 import cl.dreamland.model.Videojuego;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Locale;
 
 public class ProductoRepository {
 
@@ -52,25 +54,38 @@ public class ProductoRepository {
         return null; // Si no encuentra el producto, devuelve null
     }
 
-    //registrar producto
-    public void registrar (Producto producto) throws PersistenciaException {
+    // VALIDAR REGISTRO
+    public void validarRegistro(Producto producto)
+            throws PersistenciaException {
 
-        //Comprueba que el código no esté registrado
-        if(buscarPorCodigo(producto.getCodigo()) != null) {
-            throw new IllegalArgumentException("El código del producto ya existe");
+        // Comprueba que el código no esté registrado.
+        if(buscarPorCodigo(producto.getCodigo()) != null){
+            throw new IllegalArgumentException(
+                    "El código del producto ya existe"
+            );
         }
 
-        //Comprueba que el producto se registre en el primer estado.
-        if (producto.getEstado() != Estado.DISPONIBLE) {
-            throw new IllegalArgumentException("El producto debe registrarse con stock disponible");
+        // Comprueba que se registre en el primer estado.
+        if(producto.getEstado() != Estado.DISPONIBLE){
+            throw new IllegalArgumentException(
+                    "El producto debe registrarse con stock disponible"
+            );
         }
 
-        //Comprueba que exista capacidad para registrar el producto (R3)
+        // Comprueba la capacidad máxima por tipo.
         validarCapacidad(producto);
+    }
 
-        // Si supera todas las validaciones, el DAO guarda el producto
+
+    // REGISTRAR PRODUCTO
+    public void registrar(Producto producto)
+            throws PersistenciaException {
+
+        // Comprueba las reglas antes de guardar.
+        validarRegistro(producto);
+
+        // El DAO guarda el producto en MySQL.
         this.dao.insertar(producto);
-
     }
 
     //validar capacidad por tipo (R3)
@@ -133,6 +148,100 @@ public class ProductoRepository {
         this.dao.actualizar(producto);
 
     }
+    // ELIMINAR PRODUCTO
+    public void eliminar(Producto producto) throws PersistenciaException {
 
+        // Comprueba que se haya seleccionado un producto.
+        if(producto == null){
+            throw new IllegalArgumentException("Debe seleccionar un producto");
+        }
 
+        // El DAO elimina el producto utilizando su ID.
+        this.dao.eliminar(producto.getIdProducto());
+    }
+    // DESCONTINUAR PRODUCTO
+    public void descontinuar(Producto producto) throws PersistenciaException {
+
+        // Comprueba que se haya seleccionado un producto.
+        if(producto == null){
+            throw new IllegalArgumentException("Debe seleccionar un producto");
+        }
+
+        // Recupera el producto original desde MySQL.
+        Producto existente = buscarPorCodigo(producto.getCodigo());
+
+        if(existente == null){
+            throw new IllegalArgumentException("El producto no existe");
+        }
+
+        // Evita descontinuar un producto que ya lo está.
+        if(existente.getEstado() == Estado.DESCONTINUADO){
+            throw new IllegalArgumentException("El producto ya está descontinuado");
+        }
+
+        // Cambia el estado del producto.
+        existente.descontinuar();
+
+        // Guarda el cambio en MySQL.
+        actualizar(existente);
+    }
+    // BUSCAR PRODUCTOS SIN FILTRAR POR TIPO
+    public List<Producto> buscar(String texto) throws PersistenciaException {
+
+        // Busca entre todos los tipos de productos.
+        return buscar(texto, "Todos");
+    }
+
+    // BUSCAR PRODUCTOS Y FILTRAR POR TIPO
+    public List<Producto> buscar(String texto, String tipo)
+            throws PersistenciaException {
+
+        // Lista donde guardaremos los productos encontrados.
+        List<Producto> resultado = new ArrayList<>();
+
+        // Convierte el texto a minúsculas para facilitar la búsqueda.
+        String busqueda = texto.trim().toLowerCase(Locale.ROOT);
+
+        for(Producto producto : listar()){
+
+            // Comprueba si coincide el código del producto.
+            boolean coincideCodigo = producto.getCodigo()
+                    .toLowerCase(Locale.ROOT).contains(busqueda);
+
+            // Comprueba si coincide el nombre del proveedor.
+            boolean coincideProveedor = producto.getProveedor()
+                    .getNombreEmpresa()
+                    .toLowerCase(Locale.ROOT).contains(busqueda);
+
+            // Comprueba si coincide el tipo seleccionado.
+            boolean coincideTipo = "Todos".equals(tipo)
+                    || producto.getTipo().equals(tipo);
+
+            // Agrega el producto si cumple la búsqueda y el filtro.
+            if((coincideCodigo || coincideProveedor) && coincideTipo){
+                resultado.add(producto);
+            }
+        }
+
+        return resultado;
+    }
+    // CONTAR PRODUCTOS REGISTRADOS
+    public int contarProductos() throws PersistenciaException {
+
+        // Devuelve la cantidad total de registros.
+        return listar().size();
+    }
+
+    // CALCULAR VALOR TOTAL
+    public double calcularValorTotal() throws PersistenciaException {
+
+        double total = 0;
+
+        // Suma el precio de venta de todos los productos.
+        for(Producto producto : listar()){
+            total += producto.calcularPrecioVenta();
+        }
+
+        return total;
+    }
 }
