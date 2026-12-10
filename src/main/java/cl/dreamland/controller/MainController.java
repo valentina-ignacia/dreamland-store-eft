@@ -1,5 +1,13 @@
 package cl.dreamland.controller;
 
+import cl.dreamland.repository.ProductoRepository;
+import cl.dreamland.dao.PersistenciaException;
+import cl.dreamland.model.Estado;
+
+import java.util.Optional;
+import java.util.Locale;
+import java.text.NumberFormat;
+
 import cl.dreamland.model.Producto;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -23,7 +31,7 @@ public class MainController {
     @FXML private ChoiceBox<String> tipoFiltroChoice;
 
     // Tabla
-    @FXML private TableView productosTable;
+    @FXML private TableView<Producto> productosTable;
 
     // Columnas
     @FXML private TableColumn<Producto, String> codigoCol;
@@ -45,19 +53,110 @@ public class MainController {
     @FXML private Label totalProductosLabel;
     @FXML private Label valorTotalLabel;
 
+    // Repository encargado de gestionar los productos.
+    private final ProductoRepository repository =
+            new ProductoRepository();
+
     // MÉTODOS //
 
     // Inicializar
     @FXML
     public void initialize() {
 
-        // Agrega las opciones al choicebox de tipo producto
-        tipoFiltroChoice.getItems().addAll("Todos","Videojuego","Consola");
-        // Establece la opcion que aparecerá al abrir la app
+        // Configura las opciones del filtro.
+        tipoFiltroChoice.getItems().addAll(
+                "Todos", "Videojuego", "Consola"
+        );
+
         tipoFiltroChoice.setValue("Todos");
 
+        // Configura las columnas de la tabla.
         configurarTableView();
 
+        // Actualiza la tabla cuando cambia el texto del buscador.
+        buscarField.textProperty().addListener(
+                (observable, anterior, nuevo) ->
+                        actualizarTableView()
+        );
+
+        // Actualiza la tabla cuando cambia el tipo seleccionado.
+        tipoFiltroChoice.valueProperty().addListener(
+                (observable, anterior, nuevo) ->
+                        actualizarTableView()
+        );
+
+        // Carga todos los datos al iniciar la aplicación.
+        actualizarVista();
+    }
+
+    // MOSTRAR ERROR
+    private void mostrarError(String mensaje){
+
+        Alert alerta = new Alert(Alert.AlertType.ERROR);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
+    }
+    // ACTUALIZAR TABLA
+    private void actualizarTableView(){
+
+        try{
+
+            // Obtiene el texto y el filtro seleccionado.
+            String texto = buscarField.getText();
+            String tipo = tipoFiltroChoice.getValue();
+
+            // Busca entre todos los tipos.
+            if("Todos".equals(tipo)){
+
+                productosTable.getItems().setAll(
+                        repository.buscar(texto)
+                );
+
+            }else{
+
+                // Busca aplicando el filtro por tipo.
+                productosTable.getItems().setAll(
+                        repository.buscar(texto,tipo)
+                );
+            }
+
+        }catch(PersistenciaException e){
+            mostrarError(e.getMessage());
+        }
+    }
+    // ACTUALIZAR INDICADORES
+    private void actualizarIndicadores(){
+
+        try{
+
+            // Muestra la cantidad total de productos.
+            totalProductosLabel.setText(
+                    String.valueOf(repository.contarProductos())
+            );
+
+            // Formatea el valor utilizando pesos chilenos.
+            NumberFormat moneda = NumberFormat.getCurrencyInstance(
+                    Locale.forLanguageTag("es-CL")
+            );
+
+            // Muestra la suma de los precios de venta.
+            valorTotalLabel.setText(
+                    moneda.format(repository.calcularValorTotal())
+            );
+
+        }catch(PersistenciaException e){
+            mostrarError(e.getMessage());
+        }
+    }
+    // ACTUALIZAR TODA LA VISTA
+    private void actualizarVista(){
+
+        // Recarga los productos de la tabla.
+        actualizarTableView();
+
+        // Actualiza los indicadores.
+        actualizarIndicadores();
     }
 
     // Definir las columnas del Tableview (método interno)
@@ -75,41 +174,168 @@ public class MainController {
 
     // Configuración para que se abra la vista del formulario al presionar Registrar
     @FXML
-    private void onRegistrar() {
+    // ABRIR FORMULARIO
+    private void abrirFormulario(Producto producto){
 
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/dreamland/view/formulario-view.fxml")); // Carga el formulario secundario
+        try{
 
-            Parent root = loader.load(); // Carga los componentes gráficos del formulario, también ejecuta su initialize()
+            // Carga la vista secundaria.
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/cl/dreamland/view/formulario-view.fxml"
+                    )
+            );
 
-            Stage ventana = new Stage(); //Crea una nueva ventana independiente
-            ventana.setTitle("Registrar producto"); //Establece el titulo de la ventana
-            ventana.setScene(new Scene(root)); // Crea una escena con los componentes que cargamos y la asigna a la ventan
+            Parent root = loader.load();
 
-            ventana.initOwner(registrarButton.getScene().getWindow()); // Establece la ventana principal como propietaria ed la secundaria
-            ventana.initModality(Modality.WINDOW_MODAL); // Impide interactuar con la ventana principal mientras que la secundaria esté abierta
-            ventana.setResizable(false); // Impide que se cambien las dimensiones del formulario
+            // Obtiene el controlador del formulario.
+            FormularioController controller = loader.getController();
 
-            // Efecto para oscurecer la ventana principal
-            ColorAdjust efecto = new ColorAdjust(); // crear objeto que modifica visualmente el brillo de uncomponente
-            efecto.setBrightness(-0.4); //Disminuye el brillo y oscurece la interfaz
-
-            Parent principal = registrarButton.getScene().getRoot(); // obtiene el anchorpane que contiene la interfaz
-            principal.setEffect(efecto); // aplica el efecto de oscurecimiento a la vista principal
-
-            try {
-                ventana.showAndWait(); // muestra el formulario y espera hasta que el usuario lo cierre antes de continuar ejecutando el efecto
-            } finally {
-                principal.setEffect(null); // elimina el efecto
+            // Si existe un producto, carga sus datos para editarlo.
+            if(producto != null){
+                controller.cargarProducto(producto);
             }
 
-        } catch (IOException e) { // Error que podria ocurrir al cargar formulario
-            Alert alerta = new Alert(Alert.AlertType.ERROR); // Crea una interfaz gráfica para el tipo de error
-            alerta.setContentText("Error al abrir el formulario: " + e.getMessage());
-            alerta.showAndWait(); // muestra alerta y espera a que el usuario lo cierre
+            // Crea la ventana secundaria.
+            Stage ventana = new Stage();
+
+            // Cambia el título según la operación.
+            ventana.setTitle(
+                    producto == null
+                            ? "Registrar producto"
+                            : "Editar producto"
+            );
+
+            ventana.setScene(new Scene(root));
+
+            // Configura la ventana modal.
+            ventana.initOwner(
+                    registrarButton.getScene().getWindow()
+            );
+
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setResizable(false);
+
+            // Oscurece la ventana principal.
+            ColorAdjust efecto = new ColorAdjust();
+            efecto.setBrightness(-0.4);
+
+            Parent principal = registrarButton
+                    .getScene().getRoot();
+
+            principal.setEffect(efecto);
+
+            try{
+
+                // Espera hasta que se cierre el formulario.
+                ventana.showAndWait();
+
+            }finally{
+
+                // Elimina el efecto de oscurecimiento.
+                principal.setEffect(null);
+            }
+
+            // Recarga los productos e indicadores.
+            actualizarVista();
+
+        }catch(IOException e){
+
+            mostrarError(
+                    "Error al abrir el formulario: " + e.getMessage()
+            );
+        }
+    }
+    // REGISTRAR PRODUCTO
+    @FXML
+    private void onRegistrar(){
+
+        // Abre el formulario vacío.
+        abrirFormulario(null);
+    }
+    // EDITAR PRODUCTO
+    @FXML
+    private void onEditar(){
+
+        // Obtiene el producto seleccionado en la tabla.
+        Producto producto = productosTable
+                .getSelectionModel().getSelectedItem();
+
+        // Comprueba que exista una selección.
+        if(producto == null){
+
+            mostrarError("Debe seleccionar un producto");
+            return;
         }
 
+        // Abre el formulario con los datos del producto.
+        abrirFormulario(producto);
     }
+    // ELIMINAR PRODUCTO
+    @FXML
+    private void onEliminar(){
 
+        // Obtiene el producto seleccionado.
+        Producto producto = productosTable
+                .getSelectionModel().getSelectedItem();
 
+        if(producto == null){
+
+            mostrarError("Debe seleccionar un producto");
+            return;
+        }
+
+        // Crea una alerta para confirmar la eliminación.
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+
+        alerta.setTitle("Eliminar producto");
+        alerta.setHeaderText("¿Desea eliminar este producto?");
+        alerta.setContentText(producto.getNombre());
+
+        // Obtiene la respuesta del usuario.
+        Optional<ButtonType> respuesta = alerta.showAndWait();
+
+        // Elimina solamente si el usuario confirma.
+        if(respuesta.isPresent() && respuesta.get() == ButtonType.OK){
+
+            try{
+
+                repository.eliminar(producto);
+
+                // Actualiza la tabla y los indicadores.
+                actualizarVista();
+
+            }catch(IllegalArgumentException | PersistenciaException e){
+
+                mostrarError(e.getMessage());
+            }
+        }
+    }
+    // DESCONTINUAR PRODUCTO
+    @FXML
+    private void onDescontinuar(){
+
+        // Obtiene el producto seleccionado.
+        Producto producto = productosTable
+                .getSelectionModel().getSelectedItem();
+
+        if(producto == null){
+
+            mostrarError("Debe seleccionar un producto");
+            return;
+        }
+
+        try{
+
+            // Solicita al Repository cambiar el estado.
+            repository.descontinuar(producto);
+
+            // Actualiza la tabla y los indicadores.
+            actualizarVista();
+
+        }catch(IllegalArgumentException | PersistenciaException e){
+
+            mostrarError(e.getMessage());
+        }
+    }
 }
