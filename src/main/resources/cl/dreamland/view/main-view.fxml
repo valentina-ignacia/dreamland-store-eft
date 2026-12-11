@@ -45,7 +45,7 @@
                      <font>
                         <Font name="System Bold" size="14.0" />
                      </font></Label>
-                  <TextField fx:id="buscarField" prefHeight="32.0" prefWidth="300.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #C9B6FF; -fx-background-radius: 5; -fx-background-radius: 5;" text="Código o proveedor">
+                  <TextField fx:id="buscarField" prefHeight="32.0" prefWidth="300.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #C9B6FF; -fx-background-radius: 5; -fx-background-radius: 5;">
                      <font>
                         <Font size="13.0" />
                      </font></TextField>
@@ -79,18 +79,19 @@
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font></Button> <!-- Abre la ventana secundaria con el formulario listo para llenar-->
-                  <Button fx:id="editarButton" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #AEE8FF; -fx-text-fill: #3C6580; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Editar">
+                  <Button fx:id="editarButton" mnemonicParsing="false" onAction="#onEditar" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #AEE8FF; -fx-text-fill: #3C6580; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Editar">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font></Button> <!-- Abre la ventana secundaria con los datos del producto seleccionado para editarlos-->
-                  <Button fx:id="descontinuarButton" layoutX="1028.0" layoutY="12.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="130.0" style="-fx-background-color: #FFF3A3; -fx-text-fill: #8A7535; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Descontinuar">
+                  <Button fx:id="descontinuarButton" layoutX="1028.0" layoutY="12.0" mnemonicParsing="false" onAction="#onDescontinuar" prefHeight="35.0" prefWidth="130.0" style="-fx-background-color: #FFF3A3; -fx-text-fill: #8A7535; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Descontinuar">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font></Button> <!-- Cambia el estado de un producto a DESCONTINUADO-->
-                  <Button fx:id="eliminarButton" layoutX="1028.0" layoutY="12.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #FFD1DC; -fx-text-fill: #A34C67; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Eliminar">
+                  <Button fx:id="eliminarButton" layoutX="1028.0" layoutY="12.0" mnemonicParsing="false" onAction="#onEliminar" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #FFD1DC; -fx-text-fill: #A34C67; -fx-background-radius: 50; -fx-font-weight: BOLD;" text="Eliminar">
                      <font>
                         <Font name="System Bold" size="12.0" />
-                     </font></Button> <!-- Elimina el producto-->
+                     </font></Button>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" stylesheets="@../css/dreamland.css" /> <!-- Elimina el producto-->
                </children></HBox>
                 <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="125.0" prefHeight="45.0" prefWidth="200.0" spacing="25.0" style="-fx-background-color: #EEE7FF; -fx-background-radius: 6;">
                <children>

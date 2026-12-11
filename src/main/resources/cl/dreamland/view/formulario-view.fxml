@@ -35,7 +35,7 @@
                            <font>
                               <Font name="System Bold" size="13.0" />
                            </font></Label>
-                        <ChoiceBox fx:id="tipoChoice" prefHeight="28.0" prefWidth="200.0" onAction="#onSeleccionarTipo" />
+                        <ChoiceBox fx:id="tipoChoice" onAction="#onSeleccionarTipo" prefHeight="28.0" prefWidth="200.0" />
                         <Label prefWidth="65.0" text="Código:" textFill="#75639e">
                            <font>
                               <Font name="System Bold" size="13.0" />
@@ -204,18 +204,20 @@
                </children></VBox>
             <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="330.0" prefHeight="45.0" prefWidth="200.0" spacing="12.0">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #E6DEFA; -fx-text-fill: #75639E; -fx-background-radius: 50;" text="Cancelar">
+                  <Button fx:id="cancelarButton" mnemonicParsing="false" onAction="#onCancelar" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #E6DEFA; -fx-text-fill: #75639E; -fx-background-radius: 50;" text="Cancelar">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Button>
-                  <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="150.0" style="-fx-background-color: #A58BEF; -fx-text-fill: white; -fx-background-radius: 50;" text="Guardar producto">
+                  <Button fx:id="guardarButton" mnemonicParsing="false" onAction="#onGuardarProducto" prefHeight="35.0" prefWidth="150.0" style="-fx-background-color: #A58BEF; -fx-text-fill: white; -fx-background-radius: 50;" text="Guardar producto">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Button>
-               </children></HBox>
+               </children>
+            </HBox>
          </children>
       </VBox>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" stylesheets="@../css/dreamland.css" />
    </children>
 </AnchorPane>

@@ -1,0 +1,24 @@
+/* Fondo de las ventanas */
+.root {
+    -fx-background-color: #FFF7FB;
+}
+
+/* Productos disponibles */
+.table-row-cell.disponible {
+    -fx-background-color: #E3F4E7;
+}
+
+/* Productos sin stock */
+.table-row-cell.sin-stock {
+    -fx-background-color: #FFF1CC;
+}
+
+/* Productos descontinuados */
+.table-row-cell.descontinuado {
+    -fx-background-color: #F5D6DC;
+}
+
+/* Color de la fila seleccionada */
+.table-row-cell:filled:selected {
+    -fx-background-color: #A58BEF;
+}

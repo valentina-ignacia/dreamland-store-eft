@@ -96,11 +96,11 @@ public abstract class Producto { // No queremos crear productos genéricos
 
     public void setCostoCompra(double costoCompra) {
 
-        if (costoCompra <= 0) { // Evita recibir costos negativos o iguales a cero
-            throw new IllegalArgumentException("El costo de compra debe ser mayor a cero");
+        if(!Double.isFinite(costoCompra) || costoCompra <= 0){
+            throw new IllegalArgumentException(
+                    "El costo de compra debe ser un número válido mayor a cero"
+            );
         }
-
-        this.costoCompra = costoCompra;
     }
 
     public void setStock(int stock) {
