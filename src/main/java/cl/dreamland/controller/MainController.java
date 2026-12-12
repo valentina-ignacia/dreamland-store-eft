@@ -3,6 +3,7 @@ package cl.dreamland.controller;
 import cl.dreamland.repository.ProductoRepository;
 import cl.dreamland.dao.PersistenciaException;
 import cl.dreamland.model.Estado;
+import cl.dreamland.repository.ProveedorRepository;
 
 import java.util.Optional;
 import java.util.Locale;
@@ -19,6 +20,9 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.stage.Modality;
 import javafx.scene.effect.ColorAdjust;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
+
 
 import java.io.IOException;
 
@@ -53,9 +57,21 @@ public class MainController {
     @FXML private Label totalProductosLabel;
     @FXML private Label valorTotalLabel;
 
-    // Repository encargado de gestionar los productos.
-    private final ProductoRepository repository =
-            new ProductoRepository();
+    private final ProductoRepository repository;
+    private final ProveedorRepository proveedorRepository;
+
+    //Lista para filtrar los productos
+    private FilteredList<Producto> filtrados; // permite buscar productos por codigo, proveedor y tipo
+    //Lista para ordenas los productos de la tabla
+    private SortedList<Producto> ordenados; // permite ordenas los productos mediante las columnas de la tabla
+
+    //Constructor
+    public MainController(ProductoRepository repository,
+                          ProveedorRepository proveedorRepository) {
+
+        this.repository = repository;
+        this.proveedorRepository = proveedorRepository;
+    }
 
     // MÉTODOS //
 
@@ -63,30 +79,47 @@ public class MainController {
     @FXML
     public void initialize() {
 
-        // Configura las opciones del filtro.
-        tipoFiltroChoice.getItems().addAll(
-                "Todos", "Videojuego", "Consola"
-        );
-
+        tipoFiltroChoice.getItems().setAll("Todos","Videojuego","Consola");
         tipoFiltroChoice.setValue("Todos");
 
-        // Configura las columnas de la tabla.
         configurarTableView();
         configurarEstilosFilas();
-        // Actualiza la tabla cuando cambia el texto del buscador.
+        configurarColecciones();
+
         buscarField.textProperty().addListener(
-                (observable, anterior, nuevo) ->
-                        actualizarTableView()
-        );
+                (obs, anterior, nuevo) -> actualizarFiltro());
 
-        // Actualiza la tabla cuando cambia el tipo seleccionado.
         tipoFiltroChoice.valueProperty().addListener(
-                (observable, anterior, nuevo) ->
-                        actualizarTableView()
-        );
+                (obs, anterior, nuevo) -> actualizarFiltro());
 
-        // Carga todos los datos al iniciar la aplicación.
         actualizarVista();
+    }
+
+    //
+    private void configurarColecciones() { // //configura las colecciones para filtrar y odenar los productos de la tabla
+        filtrados = new FilteredList<>(repository.listar(),producto -> true); // obtiene la observablelist del repo y permite filtrar sus productos
+        ordenados= new SortedList<>(filtrados); // permite ordenar los productos que estan en la coleccion filtrada
+        ordenados.comparatorProperty().bind(productosTable.comparatorProperty()); //Ordena los productos al presionar los encabezados delas columnas
+        productosTable.setItems(ordenados); // establece la soleccion que usara la tableview para mostrar los productos
+    }
+
+    private void actualizarFiltro() { // Filtra los productos por código, proveedor y tipo seleccionado
+        String texto = buscarField.getText().trim().toLowerCase();
+        String tipo = tipoFiltroChoice.getValue();
+
+        filtrados.setPredicate(producto -> {
+            boolean coincideTexto = texto.isEmpty()
+                    || producto.getCodigo().toLowerCase().contains(texto)
+                    || producto.getNombre().toLowerCase().contains(texto)
+                    || producto.getMarca().toLowerCase().contains(texto)
+                    || producto.getProveedor().getNombreEmpresa().toLowerCase().contains(texto);
+
+            boolean coincideTipo = tipo == null
+                    || tipo.equals("Todos")
+                    || producto.getTipo().equals(tipo);
+
+            return coincideTexto && coincideTipo;
+        });
     }
 
     // MOSTRAR ERROR
@@ -97,34 +130,7 @@ public class MainController {
         alerta.setContentText(mensaje);
         alerta.showAndWait();
     }
-    // ACTUALIZAR TABLA
-    private void actualizarTableView(){
 
-        try{
-
-            // Obtiene el texto y el filtro seleccionado.
-            String texto = buscarField.getText();
-            String tipo = tipoFiltroChoice.getValue();
-
-            // Busca entre todos los tipos.
-            if("Todos".equals(tipo)){
-
-                productosTable.getItems().setAll(
-                        repository.buscar(texto)
-                );
-
-            }else{
-
-                // Busca aplicando el filtro por tipo.
-                productosTable.getItems().setAll(
-                        repository.buscar(texto,tipo)
-                );
-            }
-
-        }catch(PersistenciaException e){
-            mostrarError(e.getMessage());
-        }
-    }
     // ACTUALIZAR INDICADORES
     private void actualizarIndicadores(){
 
@@ -149,14 +155,15 @@ public class MainController {
             mostrarError(e.getMessage());
         }
     }
-    // ACTUALIZAR TODA LA VISTA
+    // Carga los productos desde MySQL y actualiza los indicadores
     private void actualizarVista(){
 
-        // Recarga los productos de la tabla.
-        actualizarTableView();
-
-        // Actualiza los indicadores.
-        actualizarIndicadores();
+        try {
+            repository.cargar();
+            actualizarIndicadores();
+        } catch (PersistenciaException e){
+            mostrarError(e.getMessage());
+        }
     }
 
     // Definir las columnas del Tableview (método interno)
@@ -167,8 +174,8 @@ public class MainController {
         marcaCol.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getMarca()));
         tipoCol.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTipo()));
         proveedorCol.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getProveedor().getNombreEmpresa())); // recorre el proveedor del producto hasta el getter del proveedor
-        stockCol.setCellValueFactory(c -> new ReadOnlyObjectWrapper(c.getValue().getStock()));
-        estadoCol.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getEstado().toString())); // convierte el enum de estado en un String
+        stockCol.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getStock()));
+        estadoCol.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getEstado().name().replace("_", " "))); // convierte el enum de estado en un String
         precioVentaCol.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().calcularPrecioVenta()));
     }
     // CONFIGURAR COLORES SEGÚN ESTADO
@@ -209,8 +216,6 @@ public class MainController {
     }
 
     // Configuración para que se abra la vista del formulario al presionar Registrar
-    @FXML
-    // ABRIR FORMULARIO
     private void abrirFormulario(Producto producto){
 
         try{
@@ -221,6 +226,8 @@ public class MainController {
                             "/cl/dreamland/view/formulario-view.fxml"
                     )
             );
+
+            loader.setControllerFactory (clase -> new FormularioController(repository, proveedorRepository));
 
             Parent root = loader.load();
 
@@ -273,7 +280,7 @@ public class MainController {
             }
 
             // Recarga los productos e indicadores.
-            actualizarVista();
+            actualizarIndicadores();
 
         }catch(IOException e){
 
@@ -339,7 +346,7 @@ public class MainController {
                 repository.eliminar(producto);
 
                 // Actualiza la tabla y los indicadores.
-                actualizarVista();
+                actualizarIndicadores();
 
             }catch(IllegalArgumentException | PersistenciaException e){
 
@@ -367,7 +374,7 @@ public class MainController {
             repository.descontinuar(producto);
 
             // Actualiza la tabla y los indicadores.
-            actualizarVista();
+            actualizarIndicadores();
 
         }catch(IllegalArgumentException | PersistenciaException e){
 

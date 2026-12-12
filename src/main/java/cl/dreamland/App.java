@@ -5,6 +5,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage; // ventana de la aplicación
+import cl.dreamland.controller.MainController;
+import cl.dreamland.dao.MySQLProductoDAO;
+import cl.dreamland.dao.MySQLProveedorDAO;
+import cl.dreamland.repository.ProductoRepository;
+import cl.dreamland.repository.ProveedorRepository;
 
 import java.net.URL;
 
@@ -19,7 +24,11 @@ public class App extends Application {
         if (vista == null) {
             throw new IllegalStateException("No se encontró la vista principal: " + VISTA_PRINCIPAL);
         }
-        Parent root = FXMLLoader.load(vista); // Carga la interfaz gráfica
+        ProductoRepository productoRepository = new ProductoRepository(new MySQLProductoDAO());
+        ProveedorRepository proveedorRepository = new ProveedorRepository(new MySQLProveedorDAO());
+        FXMLLoader loader = new FXMLLoader(vista);
+        loader.setControllerFactory(clase -> new MainController (productoRepository, proveedorRepository));
+        Parent root = loader.load();
         stage.setTitle("DreamLand Store"); // Título de la ventana
         stage.setScene(new Scene(root)); // Asigna la interfaz a la ventana
         stage.show(); // Despliega la ventana

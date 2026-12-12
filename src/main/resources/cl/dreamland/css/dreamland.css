@@ -22,3 +22,19 @@
 .table-row-cell:filled:selected {
     -fx-background-color: #A58BEF;
 }
+
+/* Color texto fila seleccionada */
+.table-row-cell:filled:selected .table-cell {
+        -fx-text-fill: #333333;
+}
+
+/* Destaca la fila seleccionada */
+.table-view .table-row-cell:filled:selected {
+    -fx-background-color: #A58BEF;
+}
+
+/* Estilo del texto de la fila seleccionada */
+.table-view .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
