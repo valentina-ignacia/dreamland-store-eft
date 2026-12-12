@@ -41,13 +41,13 @@ public class Proveedor {
     }
 
     public void setCorreoElectronico(String correoElectronico){
-        if (correoElectronico == null || correoElectronico.isBlank() // Asegura que no esté vacío, que contenga "@", "." y que no contenga espacios
-            || !correoElectronico.contains("@")
-            || !correoElectronico.contains(".")
-            || correoElectronico.contains(" ")){
-            throw new IllegalArgumentException("El correo electrónico no tiene un formato válido");
-        }
+        if(correoElectronico == null ||
+                !correoElectronico.matches("^[^\\s@]+@[^\\s@.]+(?:\\.[^\\s@.]+)+$")){
 
+            throw new IllegalArgumentException(
+                    "El correo electrónico no tiene un formato válido"
+            );
+        }
         this.correoElectronico = correoElectronico;
     }
 

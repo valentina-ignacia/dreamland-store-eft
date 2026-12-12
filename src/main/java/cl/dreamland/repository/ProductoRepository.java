@@ -1,16 +1,14 @@
 package cl.dreamland.repository;
 
-import cl.dreamland.dao.MySQLProductoDAO;
+
 import cl.dreamland.dao.PersistenciaException;
 import cl.dreamland.dao.ProductoDAO;
 import cl.dreamland.model.Consola;
 import cl.dreamland.model.Estado;
 import cl.dreamland.model.Producto;
 import cl.dreamland.model.Videojuego;
-
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Locale;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class ProductoRepository {
 
@@ -19,15 +17,13 @@ public class ProductoRepository {
     //DAO encargado de guardar y recuperar productos
     private final ProductoDAO dao;
 
+    //Con esto se almacenará los productos recuperados desde MySQL
+    private final ObservableList<Producto> productos =
+            FXCollections.observableArrayList();
+
     //Cantidad máxima de productos permitidos por tipo R3
     private static final int MAX_VIDEOJUEGOS = 100;
     private static final int MAX_CONSOLAS = 30;
-
-    //Constructoreees
-    public ProductoRepository() {
-        //Se crea el DAO de MySQL y llama al segundo constructor
-        this(new MySQLProductoDAO());
-    }
 
     public ProductoRepository(ProductoDAO dao) {
         //Guarda el DAO recibido para utilizarlo en los métodos
@@ -35,9 +31,12 @@ public class ProductoRepository {
     }
 
     //Listar productos
-    public List<Producto> listar() throws PersistenciaException {
-        // Solicita al DAO todos los productos registrados en MySQL
-        return this.dao.obtenerTodos();
+    public void cargar() throws PersistenciaException{
+        productos.setAll(dao.obtenerTodos()); // Reemplaza el contenido de la conección observable con el productos recuperados
+    }
+
+    public ObservableList<Producto> listar() {
+        return productos; // retorna la colección observable que contiene los productos
     }
 
     //BUSCAR PRODUCTO POR CÓDIGO
@@ -86,6 +85,8 @@ public class ProductoRepository {
 
         // El DAO guarda el producto en MySQL.
         this.dao.insertar(producto);
+
+        cargar();
     }
 
     //validar capacidad por tipo (R3)
@@ -147,6 +148,8 @@ public class ProductoRepository {
         //Le entrega el producto al DAO para actualizarlo en MySQL
         this.dao.actualizar(producto);
 
+        cargar();
+
     }
     // ELIMINAR PRODUCTO
     public void eliminar(Producto producto) throws PersistenciaException {
@@ -157,8 +160,15 @@ public class ProductoRepository {
         }
 
         // El DAO elimina el producto utilizando su ID.
-        this.dao.eliminar(producto.getIdProducto());
+        eliminar(producto.getIdProducto());
+
     }
+
+    public void eliminar(int id) throws PersistenciaException {
+        dao.eliminar(id);
+        cargar();
+    }
+
     // DESCONTINUAR PRODUCTO
     public void descontinuar(Producto producto) throws PersistenciaException {
 
@@ -167,7 +177,7 @@ public class ProductoRepository {
             throw new IllegalArgumentException("Debe seleccionar un producto");
         }
 
-        // Recupera el producto original desde MySQL.
+        // Busca el producto original en la colección
         Producto existente = buscarPorCodigo(producto.getCodigo());
 
         if(existente == null){
@@ -179,52 +189,50 @@ public class ProductoRepository {
             throw new IllegalArgumentException("El producto ya está descontinuado");
         }
 
-        // Cambia el estado del producto.
-        existente.descontinuar();
+        // Crea una copia del producto para no modificar el original.
+        Producto copia;
 
-        // Guarda el cambio en MySQL.
-        actualizar(existente);
-    }
-    // BUSCAR PRODUCTOS SIN FILTRAR POR TIPO
-    public List<Producto> buscar(String texto) throws PersistenciaException {
+        if (existente instanceof Videojuego videojuego) {
 
-        // Busca entre todos los tipos de productos.
-        return buscar(texto, "Todos");
-    }
+            copia = new Videojuego(
+                    videojuego.getCodigo(),
+                    videojuego.getNombre(),
+                    videojuego.getMarca(),
+                    videojuego.getCostoCompra(),
+                    videojuego.getStock(),
+                    videojuego.getProveedor(),
+                    videojuego.getPlataforma(),
+                    videojuego.getGenero()
+            );
 
-    // BUSCAR PRODUCTOS Y FILTRAR POR TIPO
-    public List<Producto> buscar(String texto, String tipo)
-            throws PersistenciaException {
+        } else {
 
-        // Lista donde guardaremos los productos encontrados.
-        List<Producto> resultado = new ArrayList<>();
+            Consola consola = (Consola) existente;
 
-        // Convierte el texto a minúsculas para facilitar la búsqueda.
-        String busqueda = texto.trim().toLowerCase(Locale.ROOT);
-
-        for(Producto producto : listar()){
-
-            // Comprueba si coincide el código del producto.
-            boolean coincideCodigo = producto.getCodigo()
-                    .toLowerCase(Locale.ROOT).contains(busqueda);
-
-            // Comprueba si coincide el nombre del proveedor.
-            boolean coincideProveedor = producto.getProveedor()
-                    .getNombreEmpresa()
-                    .toLowerCase(Locale.ROOT).contains(busqueda);
-
-            // Comprueba si coincide el tipo seleccionado.
-            boolean coincideTipo = "Todos".equals(tipo)
-                    || producto.getTipo().equals(tipo);
-
-            // Agrega el producto si cumple la búsqueda y el filtro.
-            if((coincideCodigo || coincideProveedor) && coincideTipo){
-                resultado.add(producto);
-            }
+            copia = new Consola(
+                    consola.getCodigo(),
+                    consola.getNombre(),
+                    consola.getMarca(),
+                    consola.getCostoCompra(),
+                    consola.getStock(),
+                    consola.getProveedor(),
+                    consola.getTipoConsola(),
+                    consola.getAlmacenamiento()
+            );
         }
 
-        return resultado;
+        // Conserva el identificador original.
+        copia.setIdProducto(existente.getIdProducto());
+
+        // Cambia el estado de la copia.
+        copia.descontinuar();
+
+        // Guarda el cambio en MySQL y actualiza la colección.
+        actualizar(copia);
     }
+
+
+
     // CONTAR PRODUCTOS REGISTRADOS
     public int contarProductos() throws PersistenciaException {
 

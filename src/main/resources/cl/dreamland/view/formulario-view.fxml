@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" style="-fx-background-color: #FFF7FB;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.dreamland.controller.FormularioController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" stylesheets="@../css/dreamland.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.dreamland.controller.FormularioController">
    <children>
       <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
          <children>
@@ -186,7 +186,7 @@
                                     <Font name="System Bold" size="13.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="telefonoField" prefHeight="28.0" prefWidth="200.0" />
+                              <TextField fx:id="telefonoField" prefHeight="28.0" prefWidth="200.0" promptText="912345678" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="200.0" spacing="10.0">
@@ -204,12 +204,12 @@
                </children></VBox>
             <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="330.0" prefHeight="45.0" prefWidth="200.0" spacing="12.0">
                <children>
-                  <Button fx:id="cancelarButton" mnemonicParsing="false" onAction="#onCancelar" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #E6DEFA; -fx-text-fill: #75639E; -fx-background-radius: 50;" text="Cancelar">
+                  <Button fx:id="cancelarButton" cancelButton="true" mnemonicParsing="false" onAction="#onCancelar" prefHeight="35.0" prefWidth="110.0" style="-fx-background-color: #E6DEFA; -fx-text-fill: #75639E; -fx-background-radius: 50;" text="Cancelar">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Button>
-                  <Button fx:id="guardarButton" mnemonicParsing="false" onAction="#onGuardarProducto" prefHeight="35.0" prefWidth="150.0" style="-fx-background-color: #A58BEF; -fx-text-fill: white; -fx-background-radius: 50;" text="Guardar producto">
+                  <Button fx:id="guardarButton" defaultButton="true" mnemonicParsing="false" onAction="#onGuardar" prefHeight="35.0" prefWidth="150.0" style="-fx-background-color: #A58BEF; -fx-text-fill: white; -fx-background-radius: 50;" text="Guardar producto">
                      <font>
                         <Font name="System Bold" size="13.0" />
                      </font>
@@ -218,6 +218,5 @@
             </HBox>
          </children>
       </VBox>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" stylesheets="@../css/dreamland.css" />
    </children>
 </AnchorPane>

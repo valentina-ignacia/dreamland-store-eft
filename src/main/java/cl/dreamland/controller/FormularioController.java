@@ -2,7 +2,6 @@ package cl.dreamland.controller;
 
 import cl.dreamland.model.Proveedor;
 import cl.dreamland.model.TipoConsola;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
@@ -61,15 +60,18 @@ public class FormularioController {
     // REPOSITORIES
 
     // Controla las operaciones de productos.
-    private final ProductoRepository productoRepository =
-            new ProductoRepository();
+    private final ProductoRepository productoRepository;
 
-    // Controla el registro y listado de proveedores.
-    private final ProveedorRepository proveedorRepository =
-            new ProveedorRepository();
+    private final ProveedorRepository proveedorRepository;
 
     // Guarda el producto original cuando estamos editando.
     private Producto productoOriginal;
+
+    // Constructor
+    public FormularioController (ProductoRepository productoRepository, ProveedorRepository proveedorRepository) {
+        this.productoRepository = productoRepository;
+        this.proveedorRepository = proveedorRepository;
+    }
 
     // MÉTODOS //
 
@@ -200,7 +202,7 @@ public class FormularioController {
         );
 
         // Impide modificar el código y el tipo.
-        codigoField.setEditable(false);
+        codigoField.setDisable(true);// Deshabilita el código para impedir su modificación durante la edición.
         tipoChoice.setDisable(true);
 
         // Carga los datos específicos.
@@ -369,7 +371,5 @@ public class FormularioController {
         }
     }
 
-    public void onGuardarProducto(ActionEvent actionEvent) {
 
-    }
 }

@@ -101,6 +101,8 @@ public abstract class Producto { // No queremos crear productos genéricos
                     "El costo de compra debe ser un número válido mayor a cero"
             );
         }
+
+        this.costoCompra = costoCompra;
     }
 
     public void setStock(int stock) {

@@ -1,6 +1,5 @@
 package cl.dreamland.repository;
 
-import cl.dreamland.dao.MySQLProveedorDAO;
 import cl.dreamland.dao.PersistenciaException;
 import cl.dreamland.dao.ProveedorDAO;
 import cl.dreamland.model.Proveedor;
@@ -11,11 +10,6 @@ public class ProveedorRepository {
 
     //Atributo
     private final ProveedorDAO dao; // DAO que se utilizará para guardar y recuperar proveedores, no se puede cambiar una vez asignado
-
-    //Constructores
-    public ProveedorRepository() { //Se crea DAO de MySQL y se lo entrega al segund constructor
-        this(new MySQLProveedorDAO());
-    }
 
     public ProveedorRepository(ProveedorDAO dao){ // Guarda el dao recibido en el atributo de la clase
         this.dao = dao;
